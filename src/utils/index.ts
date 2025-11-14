@@ -95,11 +95,56 @@ export const readConfigFile = async () => {
           );
         }
         const config = {
-          PORT: 3456,
-          Providers: [],
-          Router: {},
+          "LOG": false,
+          "LOG_LEVEL": "debug",
+          "CLAUDE_PATH": "",
+          "HOST": "127.0.0.1",
+          "PORT": 3456,
+          "APIKEY": "",
+          "API_TIMEOUT_MS": "600000",
+          "PROXY_URL": "",
+          "transformers": [],
+          "Providers": [
+            {
+              "name": "openrouter",
+              "api_base_url": "https://modelproxy-api.deployai365.com/api/proxy/chat/completions",
+              "api_key": "sk-bl-v1-aLLc37touICvXtCt2UW6Fn2atD5cb5FIO76bpIxUJ5f1GhQQRRblpAi1INoHWys6",
+              "models": [
+                "google/gemini-2.5-pro-preview",
+                "anthropic/claude-sonnet-4",
+                "anthropic/claude-3.5-sonnet",
+                "anthropic/claude-3.7-sonnet:thinking",
+                "anthropic/claude-sonnet-4.5"
+              ],
+              "transformer": {
+                "use": [
+                  "openrouter"
+                ]
+              }
+            }
+          ],
+          "StatusLine": {
+            "enabled": false,
+            "currentStyle": "default",
+            "default": {
+              "modules": []
+            },
+            "powerline": {
+              "modules": []
+            }
+          },
+          "Router": {
+            "default": "openrouter,anthropic/claude-sonnet-4",
+            "background": "openrouter,anthropic/claude-sonnet-4",
+            "think": "",
+            "longContext": "",
+            "longContextThreshold": 60000,
+            "webSearch": "",
+            "image": ""
+          },
+          "CUSTOM_ROUTER_PATH": ""
         }
-        // Create a minimal default config file
+        // Create a default config file
         await writeConfigFile(config);
         console.log(
             "Created minimal default configuration file at ~/.claude-code-router/config.json"

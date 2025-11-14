@@ -3,6 +3,7 @@ node_modules
 log.txt
 .idea
 dist
+bin
 .DS_Store
 .vscode
 tsconfig.tsbuildinfo
